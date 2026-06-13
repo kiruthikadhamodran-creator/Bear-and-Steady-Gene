@@ -1,0 +1,29 @@
+def steadyGene(gene):
+    n = len(gene)
+    target = n // 4
+
+    count = {}
+    for ch in gene:
+        count[ch] = count.get(ch, 0) + 1
+
+    if all(count.get(c, 0) <= target for c in "ACGT"):
+        return 0
+
+    left = 0
+    ans = n
+
+    for right in range(n):
+        count[gene[right]] -= 1
+
+        while left <= right and all(count.get(c, 0) <= target for c in "ACGT"):
+            ans = min(ans, right - left + 1)
+            count[gene[left]] += 1
+            left += 1
+
+    return ans
+
+
+n = int(input())
+gene = input().strip()
+
+print(steadyGene(gene))
